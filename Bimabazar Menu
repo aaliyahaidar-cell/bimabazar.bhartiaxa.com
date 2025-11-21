@@ -1,0 +1,214 @@
+<!doctype html>
+
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>bimabazar.com — Life Insurance खरीदें ऑनलाइन</title>
+  <meta name="description" content="Bimabazar.com पर आसान, भरोसेमंद और किफायती Life Insurance. Compare plans, buy online, और फटाफट policy hasil karein." />
+  <style>
+    :root{--accent:#0066cc;--muted:#556;--bg:#f5f8fb;font-family:Inter,system-ui,Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f1724;font-family:inherit}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#49a0ff);color:white;font-weight:800;display:flex;align-items:center;justify-content:center}
+    h1{margin:0;font-size:clamp(20px,3vw,32px)}
+    p.lead{margin:6px 0;color:var(--muted)}
+    nav a{margin-left:12px;text-decoration:none;color:var(--accent);font-weight:600}.hero{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:22px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(15,20,28,0.06)}
+.cta{display:flex;gap:10px;margin-top:12px}
+.btn{padding:10px 14px;border-radius:10px;text-decoration:none;background:var(--accent);color:white;font-weight:700}
+.outline{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,102,204,0.12);background:transparent;color:var(--accent);font-weight:700}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.feature{padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(10,20,40,0.03)}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.plan{padding:16px;border-radius:12px;background:white}
+.price{font-size:20px;font-weight:800;color:var(--accent)}
+.small{font-size:13px;color:#445}
+
+footer{margin-top:26px;color:#445;font-size:14px}
+
+/* Mobile */
+@media(max-width:900px){.hero{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr}}
+
+/* Contact form */
+form input,form select,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e3e8ef;margin-top:10px}
+.muted{color:#6b7280;font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,10,20,0.5);opacity:0;pointer-events:none;transition:all .18s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .box{background:white;padding:18px;border-radius:12px;max-width:520px;width:100%}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">BB</div>
+        <div>
+          <h1>bimabazar.com</h1>
+          <p class="lead">Simple. Affordable. Reliable Life Insurance — online.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#plans">Plans</a>
+        <a href="#how">Kaise Kaam Karta Hai</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header><section class="hero">
+  <div>
+    <div class="card">
+      <h2>Apni family ki suraksha shuru karein — aaj hi</h2>
+      <p class="muted">Bimabazar par plans compare karein, quote payen aur seedha online policy buy karein. Easy EMI & fast policy issue (T&C berlaku).</p>
+
+      <div class="features" style="margin-top:16px">
+        <div class="feature"><strong>Compare</strong><div class="small">Top insurers ek jagah</div></div>
+        <div class="feature"><strong>Buy Online</strong><div class="small">KYC + payment integration</div></div>
+        <div class="feature"><strong>Support</strong><div class="small">WhatsApp & phone help</div></div>
+      </div>
+
+      <div class="cta">
+        <a class="btn" href="#plans">Plans Dekhein</a>
+        <a class="outline" id="buyQuick">Quick Buy</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>FAQ — अक्सर पूछे जाने वाले प्रश्न</h3>
+      <p class="small"><strong>Q:</strong> Kya online policy turant issue hoti hai?<br><strong>A:</strong> Kuch plans me instant issue hoti hai, kahin medical/KYC pe time lag sakta hai.</p>
+      <p class="small"><strong>Q:</strong> Payment safe hai?<br><strong>A:</strong> Haan — payment gateway integration (Razorpay/PayPal/Instamojo) use karein.</p>
+    </div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h3>Get a free quote</h3>
+      <!-- Netlify-style form (works with Netlify forms). Replace or connect to your backend. -->
+      <form id="quoteForm" name="quote" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="quote">
+        <label>पूरा नाम</label>
+        <input type="text" name="name" required placeholder="Your name">
+        <label>मोबाइल</label>
+        <input type="tel" name="phone" required placeholder="+91-XXXXXXXXXX">
+        <label>उम्र</label>
+        <input type="number" name="age" required min="18" max="100" value="30">
+        <label>रुचि का प्लान</label>
+        <select name="plan">
+          <option>Term Insurance</option>
+          <option>Endowment / Savings</option>
+          <option>ULIP</option>
+        </select>
+        <button class="btn" type="submit" style="margin-top:12px">Free Quote पाएं</button>
+      </form>
+
+      <p class="muted" style="margin-top:12px">सहायता चाहिए? <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp पर पूछें</a></p>
+    </div>
+
+    <div class="card" style="margin-top:12px;text-align:center">
+      <strong>Hotline:</strong>
+      <p style="margin:6px 0;font-weight:700">+91-XXXXXXXXXX</p>
+      <p class="small">Mon–Sat 9am–7pm</p>
+    </div>
+  </aside>
+</section>
+
+<section id="plans" style="margin-top:22px">
+  <h2>Popular Plans</h2>
+  <div class="plans">
+    <div class="plan card">
+      <h3>Term Life — Basic</h3>
+      <p class="price">₹15/दिन <span class="small">(approx)</span></p>
+      <p class="small">Cover: ₹50,00,000 | Policy Term: 30 साल</p>
+      <button class="btn" onclick="openBuy('Term — Basic','5000000')">Buy Now</button>
+    </div>
+
+    <div class="plan card">
+      <h3>Endowment — Savings+</h3>
+      <p class="price">₹52/दिन <span class="small">(approx)</span></p>
+      <p class="small">Cover: Maturity Benefits + Life Cover</p>
+      <button class="btn" onclick="openBuy('Endowment — Savings+','custom')">Buy Now</button>
+    </div>
+
+    <div class="plan card">
+      <h3>ULIP — Growth</h3>
+      <p class="price">₹80/दिन <span class="small">(approx)</span></p>
+      <p class="small">Investment linked plan with life cover</p>
+      <button class="btn" onclick="openBuy('ULIP — Growth','custom')">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="margin-top:22px">
+  <h2>कैसे काम करता है</h2>
+  <ol>
+    <li>Quote लें — ऊपर वाला form भरें।</li>
+    <li>Compare और plan चुनें।</li>
+    <li>KYC और payment पूरा करें।</li>
+    <li>Policy issue — PDF आपको मिलेगी और email पर भेज दी जाएगी।</li>
+  </ol>
+
+  <p class="muted">Note: Real payment और insurer integration के लिए backend तथा insurer APIs लगानी होंगी। यह demo frontend है — deploy करने के बाद मैं integration steps दे सकता/सकती हूँ।</p>
+</section>
+
+<section id="contact" style="margin-top:22px">
+  <h2>Contact / Support</h2>
+  <div class="card">
+    <p>ईमेल: support@bimabazar.com</p>
+    <p>WhatsApp: <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">+91-XXXXXXXXXX</a></p>
+    <p class="small">Address: (आपका ऑफिस का पता यहाँ डालें)</p>
+  </div>
+</section>
+
+<footer>
+  <p class="small">© <span id="year"></span> bimabazar.com • यह साइट केवल जानकारी हेतु है। बीमा खरीदते समय terms & conditions व policy document ध्यान से पढ़ें।</p>
+</footer>
+
+  </div>  <!-- Buy modal (simple simulation). Replace with real payment gateway integration. -->  <div id="modal" class="modal">
+    <div class="box">
+      <h3 id="modalTitle">Buy</h3>
+      <p id="modalDesc">Processing...</p>
+      <form id="buyForm">
+        <label>पूरा नाम</label>
+        <input name="name" required>
+        <label>मोबाइल</label>
+        <input name="phone" required>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" onclick="closeModal()" class="outline">Cancel</button>
+          <button type="submit" class="btn">Proceed to Pay</button>
+        </div>
+      </form>
+    </div>
+  </div>  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('buyQuick').addEventListener('click',function(){openBuy('Quick Plan','custom')});
+
+    function openBuy(title,plan){
+      document.getElementById('modalTitle').textContent=title;
+      document.getElementById('modalDesc').textContent='Plan: '+plan+'. Form bhar kar Proceed to Pay par click karein.';
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+    // Simulated form submit. Replace with gateway SDK (Razorpay/PayPal) or backend endpoint.
+    document.getElementById('buyForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=this.name.value.trim();
+      var phone=this.phone.value.trim();
+      if(!name||!phone){alert('सब जानकारी भरें');return}
+      // For demo: show a success then close.
+      alert('Demo: Payment page पर redirect किया जा रहा है (placeholder). Replace this with real gateway).');
+      closeModal();
+    });
+
+    // Netlify form success handling (optional)
+    document.getElementById('quoteForm').addEventListener('submit', function(){
+      setTimeout(function(){alert('धन्यवाद! हम आपसे जल्दी संपर्क करेंगे।')},300);
+    });
+  </script></body>
+</html>
